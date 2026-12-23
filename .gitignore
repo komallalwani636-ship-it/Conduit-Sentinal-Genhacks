@@ -1,0 +1,81 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Secrets & credentials — NEVER commit these
+# ─────────────────────────────────────────────────────────────────────────────
+.env
+web/.env
+*.key
+*.pem
+**/secrets/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Python / Caches / Logs
+# ─────────────────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+env/
+mlruns/
+*.log
+test_results.txt
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Node / Frontend build artifacts
+# ─────────────────────────────────────────────────────────────────────────────
+node_modules/
+web/dist/
+web/npm_ci.log
+npm_ci.log
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Data & model binaries (keep .gitkeep & small metadata / model_card.md)
+# ─────────────────────────────────────────────────────────────────────────────
+data/bronze/*.parquet
+data/bronze/*.csv
+data/silver/*.parquet
+data/silver/*.csv
+data/gold/*.parquet
+data/gold/*.csv
+models/**/*.pkl
+models/**/*.joblib
+models/**/*.bin
+models/**/*.pt
+models/**/*.onnx
+models/**/*.cbm
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Video production tooling & media (NEVER push to repo)
+# ─────────────────────────────────────────────────────────────────────────────
+scripts/record_demo.py
+scripts/generate_narration.py
+scripts/build_demo_audio.py
+scripts/write_synced_captions.py
+docs/captions.srt
+docs/narration.txt
+*.mp4
+*.webm
+*.mov
+*.wav
+*.mp3
+*.srt
+
+# ─────────────────────────────────────────────────────────────────────────────
+# docs/demo/ whitelist: ignore everything except lightweight assets/*.png|gif
+# ─────────────────────────────────────────────────────────────────────────────
+docs/demo/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# IDE / OS / Local agent files
+# ─────────────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+.kiro/
