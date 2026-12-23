@@ -1,4 +1,4 @@
-﻿services:
+services:
   - type: web
     name: conduit-sentinel-api
     runtime: docker
@@ -8,6 +8,8 @@
     healthCheckPath: /health
     envVars:
       - key: FRONTEND_ORIGIN
-        value: https://conduit-sentinel-slayhacks.vercel.app
+        # Replace this placeholder with the origin of your deployed dashboard
+        # (e.g. https://conduit-sentinel.vercel.app) or set it in the Render dashboard.
+        value: https://conduit-sentinel-genhacks.vercel.app
       - key: PYTHONUNBUFFERED
         value: "1"

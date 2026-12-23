@@ -12,7 +12,7 @@
 
 ## Free-Tier Compliance Statement
 
-This project is a hackathon submission. **Every external service, API, and hosting platform used must operate entirely within its free tier.** No team member may add a paid plan, upgrade an account, or incur billable usage without unanimous written team agreement documented in this file and confirmed on the relevant GitHub issue.
+This project is prepared as a **GenHacks 2026** submission (it was originally developed during an earlier academic hackathon context, and that history is preserved where it is licensing-relevant). **Every external service, API, and hosting platform used must operate entirely within its free tier.** No team member may add a paid plan, upgrade an account, or incur billable usage without unanimous written team agreement documented in this file and confirmed on the relevant GitHub issue.
 
 As of 2025-07-14, all services catalogued below have been reviewed and confirmed to carry **zero monetary cost risk** within the expected usage envelope of this project. Confirmation was performed by Kiro (automated spec task 3.5) cross-referencing each provider's publicly published pricing and free-tier documentation.
 
@@ -64,7 +64,9 @@ As of 2025-07-14, all services catalogued below have been reviewed and confirmed
 The project needs a hosted relational database that the API server and ingestion pipeline can write to and read from without managing infrastructure. Supabase provides a fully managed Postgres instance with a generous free tier suitable for a hackathon-scale workload.
 
 #### Decision
-Use Supabase Free (Hobby) plan as the sole serving database. All ingested sensor records, advisory objects, and alert logs are written here via upsert operations.
+Use Supabase Free (Hobby) plan as the optional hosted serving database. All ingested sensor records, advisory objects, and alert logs are written here via upsert operations.
+
+> **Implementation status addendum (2026-12-23):** The serving store in `src/api/store.py` currently treats **local Parquet (`data/silver`, `data/gold`) as the source of truth**, with `src/ingest/scheduler.py` performing a *best-effort, optional* Supabase upsert when `SUPABASE_URL`/`SUPABASE_KEY` are set. The platform runs fully without Supabase (this is how the zero-key demo mode works). Supabase therefore remains an optional accelerator, not a required dependency.
 
 #### Free-Tier Limits
 | Resource | Free-Tier Allowance |
@@ -188,7 +190,9 @@ Use the Google Gemini API (AI Studio, `generativelanguage.googleapis.com`) with 
 **Yes.** Obtain `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/) → Get API Key. The value is listed in `.env.example`. **Do not use a Vertex AI key** — that billing path is paid.
 
 #### Consequences
-Rate limits are low (15 RPM). The `LLM_Explainer` must implement request queuing and graceful fallback to Groq (ADR-005) when rate-limited. The AI Studio free tier may not be available in all regions; team members must verify access from their location.
+Rate limits are low (15 RPM). The `LLM_Explainer` must implement request queuing and graceful fallback when rate-limited. The AI Studio free tier may not be available in all regions; team members must verify access from their location.
+
+> **Implementation status addendum (2026-12-23):** In the shipped code (`src/llm/explainer.py::_try_providers`), **Groq is attempted first and Gemini second** — the reverse of this ADR's original ordering — and if no key is configured the assistant answers from its deterministic offline agro-engine. Both provider keys are read server-side only. ADR-004/ADR-005 are retained as historical records of the free-tier analysis; the code order governs.
 
 ---
 
@@ -204,6 +208,8 @@ The Gemini free tier has a low RPM cap (15 RPM). Under concurrent load or rate-l
 
 #### Decision
 Use the Groq API (`api.groq.com`) as the secondary/fallback LLM provider. The `LLM_Explainer` falls back to Groq when Gemini returns HTTP 429 (rate limited).
+
+> **Implementation status addendum (2026-12-23):** As shipped, Groq is the **first-attempted** cloud provider (see the addendum on ADR-004), Gemini the second, and the deterministic offline engine the terminal fallback. `HF_TOKEN` and model-artefact pushes to Hugging Face Hub (ADR-007) are **not currently exercised by any code path** — model documentation lives in-repo under `models/*/model_card.md`, so `HF_TOKEN` is retained in `.env.example` only as a reserved, currently-unused variable.
 
 #### Free-Tier Limits
 | Resource | Free-Tier Allowance |
@@ -373,6 +379,8 @@ The project uses GitHub Actions for two distinct roles: (1) CI/CD — running `r
 #### Decision
 Use GitHub Actions with the repository hosted on a **public** GitHub repository. Public repositories receive unlimited Actions minutes on GitHub-hosted runners, making both CI and the hourly cron essentially free.
 
+> **Implementation status addendum (2026-12-23):** The repository currently ships **one workflow, `.github/workflows/ci.yml`** (lint → pytest → optional Render/Vercel deploy gated on repository secrets). A scheduled ingestion workflow (`ingest.yml`) is **not present** in this checkout; ingestion runs via `python -m src.ingest.scheduler` locally/on-demand. Any future cron workflow must be added separately and remain within the free-tier envelope analysed here.
+
 #### Free-Tier Limits
 | Resource | Free-Tier Allowance |
 |---|---|
@@ -445,7 +453,7 @@ The JHUB Africa Conduit portal (`conduit.jhubafrica.com`) exposes JKUAT weather-
 1. No documented API or CSV export endpoint exists or is accessible with the team's credentials, AND
 2. The team's written determination (recorded here) confirms scraping is permitted for this purpose.
 
-**Written determination:** The Conduit portal is operated by JHUB Africa for the HackTheWeather hackathon, which is explicitly a non-commercial academic competition. Scraping is performed solely to collect environmental sensor data for the hackathon submission — no data is resold, no portal credentials are shared, and the scraper will respect `robots.txt` and introduce a minimum 5-second delay between requests. This use case is consistent with the spirit of the hackathon and poses no commercial harm to JHUB Africa. The team's use of the data is attributable and transparent.
+**Written determination:** The Conduit portal is operated by JHUB Africa in the context of academic hackathon programmes. This repository is prepared as a **GenHacks 2026** submission (the project was originally developed during the HackTheWeather academic hackathon context; that origin is recorded here for licensing provenance). Scraping is performed solely to collect environmental sensor data for a non-commercial academic hackathon submission — no data is resold, no portal credentials are shared, and the scraper will respect `robots.txt` and introduce a minimum 5-second delay between requests. This use case is consistent with the spirit of the academic hackathon context and poses no commercial harm to JHUB Africa. The team's use of the data is attributable and transparent.
 
 **This determination must be revisited if:** (a) JHUB Africa publishes explicit Terms of Service prohibiting scraping, (b) the portal provides an official API, or (c) the project moves beyond the hackathon context.
 
@@ -466,8 +474,8 @@ The scraper must be polite: respect `robots.txt`, add delays, and never run more
 
 This section provides an explicit, standalone record of the team's acknowledgement of the Open-Meteo non-commercial constraint (also covered in ADR-002).
 
-> **Acknowledgement (2025-07-14):**
-> The Conduit Sentinel project uses Open-Meteo data exclusively for the HackTheWeather academic hackathon, which is a non-commercial event. The team acknowledges that:
+> **Acknowledgement (updated 2026-12-23):**
+> The Conduit Sentinel project uses Open-Meteo data exclusively for non-commercial, academic hackathon use. The project originated in the HackTheWeather academic hackathon context and is now prepared as a **GenHacks 2026** submission; both contexts are non-commercial. The team acknowledges that:
 > 1. Open-Meteo's free API tier is restricted to non-commercial use as stated in their terms of service.
 > 2. The hackathon submission qualifies as non-commercial use.
 > 3. Any commercialisation of this project (deployment as a paid product, use by a commercial entity, or white-labelling) would require obtaining a commercial licence from Open-Meteo prior to continued use.

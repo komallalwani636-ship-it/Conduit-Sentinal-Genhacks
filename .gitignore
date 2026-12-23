@@ -1,81 +1,59 @@
-# ─────────────────────────────────────────────────────────────────────────────
-# Secrets & credentials — NEVER commit these
-# ─────────────────────────────────────────────────────────────────────────────
-.env
-web/.env
-*.key
-*.pem
-**/secrets/
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Python / Caches / Logs
-# ─────────────────────────────────────────────────────────────────────────────
+# ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
-*.pyc
-*.pyo
-.pytest_cache/
-.hypothesis/
-.ruff_cache/
+*.py[cod]
+*$py.class
+*.so
+*.egg
 *.egg-info/
 dist/
 build/
 .eggs/
-venv/
+
+# ── Virtual environments ───────────────────────────────────────────────────────
 .venv/
+venv/
+ENV/
 env/
-mlruns/
-*.log
-test_results.txt
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Node / Frontend build artifacts
-# ─────────────────────────────────────────────────────────────────────────────
-node_modules/
+# ── Test / lint caches ────────────────────────────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ── Environment files (secrets) ───────────────────────────────────────────────
+.env
+web/.env
+# .env.example is intentionally tracked — it contains only safe placeholder values
+
+# ── Build outputs ─────────────────────────────────────────────────────────────
 web/dist/
-web/npm_ci.log
-npm_ci.log
+web/.vercel/
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Data & model binaries (keep .gitkeep & small metadata / model_card.md)
-# ─────────────────────────────────────────────────────────────────────────────
-data/bronze/*.parquet
-data/bronze/*.csv
-data/silver/*.parquet
-data/silver/*.csv
-data/gold/*.parquet
-data/gold/*.csv
-models/**/*.pkl
-models/**/*.joblib
-models/**/*.bin
-models/**/*.pt
-models/**/*.onnx
-models/**/*.cbm
+# ── Node / npm ────────────────────────────────────────────────────────────────
+node_modules/
+web/node_modules/
+npm-debug.log*
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Video production tooling & media (NEVER push to repo)
-# ─────────────────────────────────────────────────────────────────────────────
-scripts/record_demo.py
-scripts/generate_narration.py
-scripts/build_demo_audio.py
-scripts/write_synced_captions.py
-docs/captions.srt
-docs/narration.txt
-*.mp4
-*.webm
-*.mov
-*.wav
-*.mp3
-*.srt
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
 
-# ─────────────────────────────────────────────────────────────────────────────
-# docs/demo/ whitelist: ignore everything except lightweight assets/*.png|gif
-# ─────────────────────────────────────────────────────────────────────────────
-docs/demo/
-
-# ─────────────────────────────────────────────────────────────────────────────
-# IDE / OS / Local agent files
-# ─────────────────────────────────────────────────────────────────────────────
-.vscode/
-.idea/
+# ── OS-generated ──────────────────────────────────────────────────────────────
 .DS_Store
-.kiro/
+Thumbs.db
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Data — large binary / generated Parquet layers ───────────────────────────
+# Bronze/Silver/Gold Parquet are excluded; .gitkeep files preserve the directory structure.
+data/bronze/*.parquet
+data/silver/*.parquet
+data/gold/*.parquet
+
+# ── Detect-secrets baseline (safe to track, but generated) ───────────────────
+# .secrets.baseline is tracked to allow pre-commit detect-secrets checks

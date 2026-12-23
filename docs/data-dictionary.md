@@ -74,7 +74,7 @@ The Conduit portal may not provide historical data prior to the date of first ac
   - **NASA POWER** — daily historical meteorological data (temperature, humidity, wind speed, shortwave radiation, precipitation) for the JKUAT coordinates. No API key required.
   - **Open-Meteo ERA5 reanalysis** — hourly ERA5 historical records including shortwave radiation and a soil moisture proxy for the JKUAT coordinates. No API key required.
 
-All model training, validation, and bias-correction work performed on surrogate data is explicitly labelled as such in model cards, MLflow run descriptions, and any UI or API output derived from it.
+All model training, validation, and bias-correction work performed on surrogate data is explicitly labelled as such in model cards (`models/*/model_card.md`), evaluation reports (`docs/validation_report.md`, `docs/validation_metrics.json`), and any UI or API output derived from it.
 
 ---
 
@@ -171,7 +171,7 @@ These sources supplement Conduit data and serve as historical training surrogate
 |---|---|
 | Provider | Open-Meteo (open-meteo.com) |
 | API key | Not required |
-| Licence | Free for non-commercial use (hackathon compliant) |
+| Licence | Free for non-commercial use (see docs/decisions.md ADR-002) |
 | Base URL | `https://api.open-meteo.com/v1/forecast` |
 | ERA5 reanalysis URL | `https://archive-api.open-meteo.com/v1/era5` |
 | Variables used | 2 m temperature, 2 m relative humidity, 10 m wind speed, shortwave radiation, precipitation, precipitation probability, ERA5-Land soil moisture |
