@@ -3,8 +3,6 @@
 **Project:** Conduit Sentinel  
 **Station:** JKUAT Conduit Weather Station  
 **Latitude:** `-1.0982` | **Longitude:** `37.0144`  
-**Last updated:** 2026-12-23
-
 ---
 
 ## Table of Contents

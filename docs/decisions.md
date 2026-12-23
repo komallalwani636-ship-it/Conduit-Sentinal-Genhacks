@@ -14,7 +14,7 @@
 
 Every external service, API, and hosting platform used must operate entirely within its free tier. No team member may add a paid plan, upgrade an account, or incur billable usage without unanimous written team agreement documented in this file.
 
-As of 2025-07-14, all services catalogued below were reviewed and confirmed to carry **zero monetary cost risk** within the expected usage envelope. A subsequent review on 2026-12-23 confirmed no changes to free-tier status.
+As of 2025-07-14, all services catalogued below were reviewed and confirmed to carry **zero monetary cost risk** within the expected usage envelope.
 
 ---
 
@@ -469,4 +469,4 @@ Minimum viable paid stack (post-hackathon MVP): approximately **$56–$90/month*
 
 ---
 
-*ADRs 001–012 and the free-tier compliance review were originally completed on 2025-07-14. The GenHacks 2026 Updates section was added on 2026-12-23. All original decision dates are preserved as written.*
+*ADRs 001–012 and the free-tier compliance review were originally completed on 2025-07-14. All original decision dates are preserved as written.*
