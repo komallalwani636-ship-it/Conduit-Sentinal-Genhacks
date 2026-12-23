@@ -221,7 +221,7 @@ Produced by `src/processing/features.py::FeatureEngineer.transform()`. Column na
 
 ## Change Log
 
-| Date | Version | Author | Description |
-|---|---|---|---|
-| 2025-07-14 | 0.1.0 | Project team | Initial scaffold. All sensor rows populated with TBD placeholders. Access method TBD pending first Conduit login. QC thresholds, external sources, and station coordinates documented. |
-| 2026-12-23 | 0.2.0 | Project team | Updated `Last updated` date. Added `wind_gust_ms` to QC thresholds table (was present in `src/constants.py::RANGE_BOUNDS` but missing from this document). Added Gold Layer Features section. Added ERA5 archive date range and provenance metadata reference. No sensor TBD values changed — live Conduit data not yet captured. |
+| Version | Author | Description |
+|---|---|---|
+| 0.1.0 | Project team | Initial scaffold. All sensor rows populated with TBD placeholders. Access method TBD pending first Conduit login. QC thresholds, external sources, and station coordinates documented. |
+| 0.2.0 | Project team | Added `wind_gust_ms` to QC thresholds table (was present in `src/constants.py::RANGE_BOUNDS` but missing from this document). Added Gold Layer Features section. Added ERA5 archive date range and provenance metadata reference. No sensor TBD values changed — live Conduit data not yet captured. |

@@ -14,7 +14,7 @@
 
 Every external service, API, and hosting platform used must operate entirely within its free tier. No team member may add a paid plan, upgrade an account, or incur billable usage without unanimous written team agreement documented in this file.
 
-As of 2025-07-14, all services catalogued below were reviewed and confirmed to carry **zero monetary cost risk** within the expected usage envelope.
+All services catalogued below have been reviewed and confirmed to carry **zero monetary cost risk** within the expected usage envelope.
 
 ---
 
@@ -23,7 +23,6 @@ As of 2025-07-14, all services catalogued below were reviewed and confirmed to c
 ```
 ### ADR-XXX — [Service / Decision Name]
 
-- **Date:** YYYY-MM-DD
 - **Status:** Accepted | Superseded by ADR-YYY | Deprecated
 - **Decided by:** [Name / role]
 
@@ -54,7 +53,6 @@ As of 2025-07-14, all services catalogued below were reviewed and confirmed to c
 
 ### ADR-001 — Supabase (Postgres Serving Database)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted
 - **Decided by:** Project team
 
@@ -85,7 +83,6 @@ Inactivity pause means the API must handle Supabase reconnection gracefully on c
 
 ### ADR-002 — Open-Meteo (Weather Forecast + ERA5 Reanalysis)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted
 - **Decided by:** Project team
 
@@ -118,7 +115,6 @@ Usage must remain non-commercial. If rate limits are hit, the collector implemen
 
 ### ADR-003 — NASA POWER (Historical Daily Meteorological Data)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted
 - **Decided by:** Project team
 
@@ -149,7 +145,6 @@ Daily granularity only; cannot replace sub-daily Conduit readings. Used as histo
 
 ### ADR-004 — Google Gemini API via AI Studio (LLM — secondary provider)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted
 - **Decided by:** Project team
 
@@ -179,7 +174,6 @@ Low RPM cap (15). The assistant implements provider fallback: Groq first → Gem
 
 ### ADR-005 — Groq (LLM — primary cloud provider)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted
 - **Decided by:** Project team
 
@@ -210,7 +204,6 @@ High throughput means low latency even under burst load. If Groq returns HTTP 42
 
 ### ADR-006 — Telegram Bot API (Alert Delivery)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted
 - **Decided by:** Project team
 
@@ -239,7 +232,6 @@ Telegram is a third-party service; outages are outside the team's control. The d
 
 ### ADR-007 — Hugging Face Hub (Model Registry)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted
 - **Decided by:** Project team
 
@@ -269,7 +261,6 @@ Only model weights and anonymised datasets should be pushed. Do not push files c
 
 ### ADR-008 — Render (API Hosting)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted
 - **Decided by:** Project team
 
@@ -303,7 +294,6 @@ The 15-minute sleep means the first request after idle is slow. The dashboard sh
 
 ### ADR-009 — Vercel (Frontend Hosting)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted
 - **Decided by:** Project team
 
@@ -339,7 +329,6 @@ Vercel Hobby is for personal/non-commercial use. `VITE_API_URL` must be set in V
 
 ### ADR-010 — GitHub Actions (CI/CD)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted
 - **Decided by:** Project team
 
@@ -370,7 +359,6 @@ Repository must remain public to retain unlimited minutes. The ingestion pipelin
 
 ### ADR-011 — OpenStreetMap + Leaflet (Map Tiles)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted
 - **Decided by:** Project team
 
@@ -399,7 +387,6 @@ The Leaflet attribution control must not be removed or hidden.
 
 ### ADR-012 — Conduit Portal Access (conduit.jhubafrica.com)
 
-- **Date:** 2025-07-14
 - **Status:** Accepted (conditional — API preferred)
 - **Decided by:** Project team
 
@@ -468,5 +455,3 @@ No application logic, model weights, or existing ADR decisions were changed. All
 Minimum viable paid stack (post-hackathon MVP): approximately **$56–$90/month** before LLM token costs.
 
 ---
-
-*ADRs 001–012 and the free-tier compliance review were originally completed on 2025-07-14. All original decision dates are preserved as written.*
